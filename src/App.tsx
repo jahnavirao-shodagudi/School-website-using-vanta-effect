@@ -10,7 +10,8 @@ import { Slide04Playground } from './components/Slide04Playground';
 import { Slide05Facilities } from './components/Slide05Facilities';
 import { Slide06StudentLife } from './components/Slide06StudentLife';
 import { Slide07Final } from './components/Slide07Final';
-import { SLIDE_SECTIONS } from './data/schoolData';
+import { GoogleDocsModal, type DocsDraftPreset } from './components/GoogleDocsModal';
+import { SLIDE_SECTIONS, type CampusWing } from './data/schoolData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,6 +19,21 @@ export default function App() {
   const mainRef = useRef<HTMLElement | null>(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [docsOpen, setDocsOpen] = useState(false);
+  const [docsDraft, setDocsDraft] = useState<DocsDraftPreset | null>(null);
+
+  const handleOpenDocsWithDraft = useCallback((title: string, body: string) => {
+    setDocsDraft({ title, body });
+    setDocsOpen(true);
+  }, []);
+
+  const handleExportWingToDocs = useCallback((wing: CampusWing) => {
+    setDocsDraft({
+      title: `VANTA SCHOOL — ${wing.name}`,
+      body: `Wing: ${wing.name} (${wing.zone})\nArea: ${wing.area}\nCapacity: ${wing.capacity}\n\nSummary:\n${wing.summary}\n\nKey Facilities:\n- ${wing.facilities.join('\n- ')}\n`,
+    });
+    setDocsOpen(true);
+  }, []);
 
   const scrollToSection = useCallback((sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -194,6 +210,7 @@ export default function App() {
         activeSlideIndex={activeSlideIndex}
         scrollProgress={scrollProgress}
         onNavigate={scrollToSection}
+        onOpenDocs={() => setDocsOpen(true)}
       />
 
       <SlideNavDots
@@ -206,10 +223,20 @@ export default function App() {
         <Slide02BusArrival />
         <Slide03Classroom />
         <Slide04Playground />
-        <Slide05Facilities />
+        <Slide05Facilities onExportWingToDocs={handleExportWingToDocs} />
         <Slide06StudentLife />
-        <Slide07Final onNavigate={scrollToSection} />
+        <Slide07Final
+          onNavigate={scrollToSection}
+          onOpenDocsWithDraft={handleOpenDocsWithDraft}
+        />
       </main>
+
+      <GoogleDocsModal
+        open={docsOpen}
+        onClose={() => setDocsOpen(false)}
+        draftPreset={docsDraft}
+        onClearDraft={() => setDocsDraft(null)}
+      />
     </div>
   );
 }

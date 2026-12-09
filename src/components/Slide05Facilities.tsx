@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { RotateCcw, Sun } from 'lucide-react';
+import { FileText, RotateCcw, Sun } from 'lucide-react';
 import { SceneViewport, type SceneFactoryContext } from './SceneViewport';
 import { createCampusScene, type CampusSceneControls } from '../scenes/CampusScene';
 import { AnimatedHeading } from './AnimatedHeading';
@@ -10,13 +10,17 @@ import {
   type DaylightMode,
 } from '../data/schoolData';
 
+interface Slide05FacilitiesProps {
+  onExportWingToDocs?: (wing: CampusWing) => void;
+}
+
 function sliderToDaylightMode(val: number): DaylightMode {
   if (val < 0.34) return 'morning';
   if (val < 0.67) return 'afternoon';
   return 'sunset';
 }
 
-export function Slide05Facilities() {
+export function Slide05Facilities({ onExportWingToDocs }: Slide05FacilitiesProps) {
   const [selectedWingId, setSelectedWingId] = useState<string | null>(null);
   const [daylightSlider, setDaylightSlider] = useState<number>(0.15);
   const [prismIntensity, setPrismIntensity] = useState<number>(0.72);
@@ -207,8 +211,20 @@ export function Slide05Facilities() {
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">
                   {selectedWing.summary}
                 </p>
-                <div className="mt-2.5 border-t border-slate-100 pt-2 text-[11px] font-semibold text-slate-700">
-                  {selectedWing.facilities.join(' · ')}
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
+                  <span className="text-[11px] font-semibold text-slate-700">
+                    {selectedWing.facilities.join(' · ')}
+                  </span>
+                  {onExportWingToDocs && (
+                    <button
+                      type="button"
+                      onClick={() => onExportWingToDocs(selectedWing)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-700 hover:bg-sky-100 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <FileText className="h-3 w-3" />
+                      Save to Google Docs
+                    </button>
+                  )}
                 </div>
               </div>
             ) : (

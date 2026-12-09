@@ -4,17 +4,17 @@ interface NavbarProps {
   activeSlideIndex: number;
   scrollProgress: number;
   onNavigate: (sectionId: string) => void;
+  onOpenDocs: () => void;
 }
 
 const NAV_LINKS = [
   { id: 'slide-hero', label: 'Home' },
   { id: 'slide-arrival', label: 'Arrival' },
-  { id: 'slide-classroom', label: 'Classroom' },
   { id: 'slide-facilities', label: 'Campus' },
   { id: 'slide-final', label: 'Admissions' },
 ];
 
-export function Navbar({ activeSlideIndex, scrollProgress, onNavigate }: NavbarProps) {
+export function Navbar({ activeSlideIndex, scrollProgress, onNavigate, onOpenDocs }: NavbarProps) {
   const activeId = SLIDE_SECTIONS[activeSlideIndex]?.id ?? 'slide-hero';
 
   return (
@@ -46,6 +46,13 @@ export function Navbar({ activeSlideIndex, scrollProgress, onNavigate }: NavbarP
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={onOpenDocs}
+            className="whitespace-nowrap shrink-0 text-slate-600 hover:text-sky-600 transition-colors"
+          >
+            Docs
+          </button>
         </nav>
 
         <div className="flex items-center shrink-0">

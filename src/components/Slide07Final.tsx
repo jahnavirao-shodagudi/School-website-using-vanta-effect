@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { CheckCircle2, FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { SceneViewport } from './SceneViewport';
 import { createFinalSunsetScene } from '../scenes/CampusScene';
 import { AnimatedHeading } from './AnimatedHeading';
@@ -7,6 +7,7 @@ import { SLIDE_SECTIONS } from '../data/schoolData';
 
 interface Slide07FinalProps {
   onNavigate: (sectionId: string) => void;
+  onOpenDocsWithDraft?: (title: string, body: string) => void;
 }
 
 const GRADE_OPTIONS = [
@@ -16,7 +17,7 @@ const GRADE_OPTIONS = [
   'Grades 9 – 12 (Senior Academy)',
 ];
 
-export function Slide07Final({ onNavigate }: Slide07FinalProps) {
+export function Slide07Final({ onNavigate, onOpenDocsWithDraft }: Slide07FinalProps) {
   const [studentName, setStudentName] = useState('');
   const [email, setEmail] = useState('');
   const [grade, setGrade] = useState(GRADE_OPTIONS[1]);
@@ -138,13 +139,30 @@ export function Slide07Final({ onNavigate }: Slide07FinalProps) {
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                       Thank you, <span className="font-semibold text-slate-900">{submittedRecord.name}</span>. Our admissions counselor will send the prospectus for <span className="font-semibold text-slate-900">{submittedRecord.grade}</span> to <span className="font-semibold text-sky-700">{submittedRecord.email}</span>.
                     </p>
-                    <button
-                      type="button"
-                      onClick={handleResetForm}
-                      className="mt-4 rounded-xl border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
-                    >
-                      Submit Another Enquiry
-                    </button>
+                    <div className="mt-4 flex flex-wrap gap-2.5">
+                      {onOpenDocsWithDraft && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenDocsWithDraft(
+                              `VANTA SCHOOL Admission Enquiry — ${submittedRecord.name}`,
+                              `Student / Guardian: ${submittedRecord.name}\nEmail: ${submittedRecord.email}\nGrade Level: ${submittedRecord.grade}\nNotes: ${notes.trim() || 'Campus tour requested'}\n`,
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-500 transition-colors"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          Save Summary to Google Docs
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleResetForm}
+                        className="rounded-xl border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                      >
+                        Submit Another Enquiry
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -260,6 +278,15 @@ export function Slide07Final({ onNavigate }: Slide07FinalProps) {
                 {s.label}
               </button>
             ))}
+            {onOpenDocsWithDraft && (
+              <button
+                type="button"
+                onClick={() => onOpenDocsWithDraft('VANTA SCHOOL Notes', '')}
+                className="font-semibold text-amber-200 hover:text-amber-100 transition-colors whitespace-nowrap"
+              >
+                School Docs
+              </button>
+            )}
           </nav>
 
           <div className="flex items-center gap-4">
