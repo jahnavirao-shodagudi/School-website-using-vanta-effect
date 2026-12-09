@@ -1,6 +1,6 @@
 {
-  "name": "Vanta Academy 3D Campus",
-  "description": "Interactive 3D school campus showcase featuring a procedural Vanta Rift WebGL shader sky, architectural campus buildings, and guided camera exploration.",
+  "name": "VANTA SCHOOL — 3D Schoolverse",
+  "description": "Cinematic 7-slide vertically scrollable 3D school experience featuring Vanta Rift shaders, animated bus arrival, classroom lesson, playground, interactive 6-wing campus, and student life.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
